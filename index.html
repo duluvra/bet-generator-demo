@@ -1,0 +1,121 @@
+
+Дanиeл Ђukић <danielovmejl@gmail.com>
+5:14 PM (1 minute ago)
+to me
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Bet Generator v2 — DEMO</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--ring:99 102 241}
+.big-figure{text-shadow:0 1px 0 rgba(0,0,0,.12)}
+.tabular-nums{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body class="min-h-screen bg-neutral-50 text-neutral-900">
+<div class="max-w-4xl mx-auto p-6">
+<header class="mb-6">
+<h1 class="text-2xl font-extrabold">AI BET GENERATOR <span class="text-neutral-400">DEMO</span></h1>
+</header>
+
+<!-- BETPOT -->
+<div class="mb-6 rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-100 via-yellow-100 to-amber-50 p-4">
+<div class="text-[11px] font-semibold uppercase tracking-wide text-amber-700">SVAKI TIKET UČESTVUJE!</div>
+<div class="mt-1 text-sm text-amber-800">BETPOT trenutno:</div>
+<div id="betpot" class="big-figure tabular-nums text-4xl font-black text-amber-900 animate-pulse">1.000.000 RSD</div>
+</div>
+
+<!-- Tiket -->
+<div class="rounded-2xl overflow-hidden bg-white ring-1 ring-neutral-200 shadow-sm mb-6">
+<div class="px-4 py-3 bg-neutral-100/60 flex items-center justify-between">
+<div class="text-sm font-semibold">Tiket (<span id="legsCount">0</span> parova)</div>
+</div>
+<div id="ticketTable" class="p-4 text-sm text-neutral-600">Klikni “GENERIŠI NOVI TIKET”</div>
+</div>
+
+<!-- Footer: isplata & kontrole -->
+<div class="p-4 bg-neutral-50 flex flex-col md:flex-row gap-3 md:items-center md:justify-between rounded-xl border">
+<div>
+<div class="text-xs uppercase tracking-wide text-neutral-600">Potencijalna isplata:</div>
+<div id="payout" class="big-figure tabular-nums text-3xl font-black">-</div>
+</div>
+<div class="flex gap-3">
+<button onclick="payTicket()" class="rounded-lg px-3 py-3 text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700">UPLATI TIKET</button>
+<button onclick="generateTicket()" class="rounded-lg px-3 py-3 text-white bg-neutral-800 hover:bg-neutral-900">GENERIŠI NOVI TIKET</button>
+</div>
+</div>
+</div>
+
+<script>
+const TL = 900000, TH = 1100000;
+const STAKE = 10;
+
+function fmtEu(num) {
+return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+function randomEvent() {
+const sports = ["Fudbal", "Košarka", "Tenis", "Bejzbol"];
+const markets = ["Konačan ishod", "Golovi", "Specijal"];
+const selections = ["1", "X", "2", "GG", "3+"];
+return {
+sport: sports[Math.floor(Math.random()*sports.length)],
+comp: "Liga demo",
+teams: "Tim A vs Tim B",
+market: markets[Math.floor(Math.random()*markets.length)],
+sel: selections[Math.floor(Math.random()*selections.length)],
+odds: (1.2 + Math.random()*5).toFixed(2)
+}
+}
+
+function generateTicket() {
+const legs = 7 + Math.floor(Math.random()*6);
+const events = Array.from({length: legs}, randomEvent);
+const product = events.reduce((p,e)=>p*e.odds,1);
+const total = Math.round(product*STAKE);
+document.getElementById("legsCount").textContent = legs;
+document.getElementById("payout").textContent = fmtEu(total)+" RSD";
+
+const rows = events.map(e=>`
+<tr>
+<td class="px-2">${e.sport}</td>
+<td>${e.comp}</td>
+<td>${e.teams}</td>
+<td>${e.market}</td>
+<td>${e.sel}</td>
+<td class="text-right font-semibold">${e.odds}</td>
+</tr>`).join("");
+
+document.getElementById("ticketTable").innerHTML =
+`<table class="min-w-full text-sm">
+<thead class="bg-neutral-50 text-neutral-600">
+<tr>
+<th class="px-2 text-left">Sport</th>
+<th>Takmičenje</th>
+<th>Par</th>
+<th>Tržište</th>
+<th>Tip</th>
+<th class="text-right">Kvota</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-neutral-100/60">${rows}</tbody>
+</table>`;
+}
+
+function payTicket(){
+alert("Uspešno ste uplatili tiket. SREĆNO!");
+}
+
+// BETPOT animation
+let betpot = 1000000;
+setInterval(()=>{
+betpot += Math.floor(50+Math.random()*250);
+document.getElementById("betpot").textContent = fmtEu(betpot)+" RSD";
+},2000);
+</script>
+</body>
+</html>

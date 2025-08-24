@@ -1,0 +1,4 @@
+/* Tvoj dodatni CSS (ako uopšte treba) */
+:root { --ring: 0 0% 100%; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }

@@ -1,0 +1,13 @@
+/* Primer “okvira” — OVDE ubaci tvoj kod iz jednog fajla */
+function App() {
+  return (
+    <div className="max-w-5xl mx-auto space-y-6">
+      <h1 className="text-3xl font-bold tracking-tight">Tvoj Demo</h1>
+      <p className="opacity-80">Ovde ide tvoja aplikacija (kopiraj svoj JSX/TSX).</p>
+    </div>
+  );
+}
+
+// React 18 “createRoot”
+const rootEl = document.getElementById('root') as HTMLElement;
+ReactDOM.createRoot(rootEl).render(<App />);
